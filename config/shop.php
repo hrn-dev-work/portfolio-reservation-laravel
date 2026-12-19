@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 // 架空の店舗の設定。営業時間や定休日はここで変えられる
 return [
     'name' => 'サロン こもれび（架空）',

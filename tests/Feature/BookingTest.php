@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Tests\Feature;
 
 use App\Mail\ReservationConfirmedMail;
@@ -9,6 +11,7 @@ use App\Models\Reservation;
 use Carbon\CarbonImmutable;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Mail;
+use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
 /** お客様向けの予約ページ */
@@ -34,18 +37,21 @@ class BookingTest extends TestCase
         ];
     }
 
-    public function test_空いている時間が表示される(): void
+    #[Test]
+    public function 営業日を選んだとき、空いている時間が表示される(): void
     {
         $this->get('/?date=2026-12-23')->assertOk()
             ->assertSee('ボディケア60分')->assertSee('10:00')->assertSee('18:00');
     }
 
-    public function test_定休日は空き時間が出ない(): void
+    #[Test]
+    public function 定休日を選んだとき、空き時間が出ない(): void
     {
         $this->get('/?date=2026-12-22')->assertOk()->assertSee('空いている時間がありません');
     }
 
-    public function test_予約すると顧客と予約が作られ確認メールが届く(): void
+    #[Test]
+    public function 予約したとき、顧客と予約が作られ確認メールが届く(): void
     {
         $this->post('/booking', $this->form())->assertRedirect('/booking/thanks');
 
@@ -57,7 +63,8 @@ class BookingTest extends TestCase
         $this->get('/booking/thanks')->assertSee('2026年12月23日（水）11:00');
     }
 
-    public function test_同じメールアドレスのお客様は同じ顧客として扱う(): void
+    #[Test]
+    public function 同じメールアドレスで2回予約したとき、顧客は1人のまま(): void
     {
         $this->post('/booking', $this->form());
         $this->post('/booking', $this->form(['time' => '15:00', 'email' => 'hanako@example.com']));
@@ -66,7 +73,8 @@ class BookingTest extends TestCase
         $this->assertSame(2, Reservation::count());
     }
 
-    public function test_埋まった時間への申し込みはエラーになりメールも送らない(): void
+    #[Test]
+    public function 埋まった時間に申し込んだとき、エラーになりメールも送らない(): void
     {
         $this->post('/booking', $this->form());
         Mail::fake();
@@ -78,14 +86,16 @@ class BookingTest extends TestCase
         Mail::assertNothingSent();
     }
 
-    public function test_非表示のメニューは予約できない(): void
+    #[Test]
+    public function 非表示のメニューを送ったとき、予約できない(): void
     {
         $this->menu->update(['is_active' => false]);
 
         $this->post('/booking', $this->form())->assertNotFound();
     }
 
-    public function test_完了ページは予約した直後しか見られない(): void
+    #[Test]
+    public function 予約していないとき、完了ページは見られない(): void
     {
         $this->get('/booking/thanks')->assertRedirect('/');
     }

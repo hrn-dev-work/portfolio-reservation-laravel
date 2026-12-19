@@ -102,14 +102,16 @@ erDiagram
 
 ## Tests
 
+[![tests](https://github.com/hrn-dev-work/portfolio-reservation-laravel/actions/workflows/tests.yml/badge.svg)](https://github.com/hrn-dev-work/portfolio-reservation-laravel/actions/workflows/tests.yml) [![secret-audit](https://github.com/hrn-dev-work/portfolio-reservation-laravel/actions/workflows/secret-audit.yml/badge.svg)](https://github.com/hrn-dev-work/portfolio-reservation-laravel/actions/workflows/secret-audit.yml)
+
 ```bash
 php artisan test
 ```
 
 | File | Contents |
 |---|---|
-| `tests/Feature/ReservationRulesTest.php` | Booking rules (12 tests) |
-| `tests/Feature/AdminTest.php` | Login, customer search, add and edit, menus, booking registration and the double-booking error, calendar and cancellation (7 tests) |
+| `tests/Feature/ReservationRulesTest.php` | Booking rules (13 tests) |
+| `tests/Feature/AdminTest.php` | Login, customer search, add and edit, menus, booking registration and the double-booking error, calendar and cancellation (17 tests) |
 | `tests/Feature/BookingTest.php` | Free times on the booking page, booking and confirmation email, same-customer matching, rejecting taken times and hidden menus (7 tests) |
 
 The tests fix "now" at 2026-12-21 (Monday) 9:00, so they do not depend on the current date.

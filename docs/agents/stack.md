@@ -21,3 +21,7 @@ php artisan serve
 ```
 
 Demo login: `demo@example.com` / `password` (seeded, local only).
+
+## Formatting and conventions
+
+Laravel Pint with `pint.json` = `{"preset": "laravel"}`; CI runs `./vendor/bin/pint --test`. Own PHP files start with `declare(strict_types=1);`. `Model::shouldBeStrict()` outside production. Tests use `#[Test]` with Japanese names in the form "〜とき、〜になる", one behavior per test, and `Http::preventStrayRequests()` in `tests/TestCase.php`.

@@ -102,14 +102,16 @@ erDiagram
 
 ## テスト
 
+[![tests](https://github.com/hrn-dev-work/portfolio-reservation-laravel/actions/workflows/tests.yml/badge.svg)](https://github.com/hrn-dev-work/portfolio-reservation-laravel/actions/workflows/tests.yml) [![secret-audit](https://github.com/hrn-dev-work/portfolio-reservation-laravel/actions/workflows/secret-audit.yml/badge.svg)](https://github.com/hrn-dev-work/portfolio-reservation-laravel/actions/workflows/secret-audit.yml)
+
 ```bash
 php artisan test
 ```
 
 | ファイル | 内容 |
 |---|---|
-| `tests/Feature/ReservationRulesTest.php` | 予約のルール（12本） |
-| `tests/Feature/AdminTest.php` | ログイン、顧客の検索・登録・編集、メニュー、予約の登録と二重予約のエラー、カレンダーとキャンセル（7本） |
+| `tests/Feature/ReservationRulesTest.php` | 予約のルール（13本） |
+| `tests/Feature/AdminTest.php` | ログイン、顧客の検索・登録・編集、メニュー、予約の登録と二重予約のエラー、カレンダーとキャンセル（17本） |
 | `tests/Feature/BookingTest.php` | 予約ページの空き時間、予約と確認メール、同じ顧客の判定、埋まった時間・非表示メニューの拒否（7本） |
 
 テストでは「今」を 2026-12-21（月）9:00 に固定して、日付に左右されないようにしています。

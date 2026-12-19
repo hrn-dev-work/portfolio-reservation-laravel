@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -11,6 +13,7 @@ class Reservation extends Model
     use HasFactory;
 
     public const BOOKED = 'booked';
+
     public const CANCELLED = 'cancelled';
 
     protected $fillable = ['customer_id', 'menu_id', 'starts_at', 'ends_at', 'status', 'source', 'note'];
