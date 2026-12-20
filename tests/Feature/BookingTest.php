@@ -24,7 +24,7 @@ class BookingTest extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
-        $this->travelTo(CarbonImmutable::parse('2026-12-21 09:00')); // 月曜
+        $this->travelTo(CarbonImmutable::parse('2026-12-21 09:00', 'Asia/Tokyo')); // 月曜
         Mail::fake();
         $this->menu = Menu::factory()->create(['name' => 'ボディケア60分', 'duration_minutes' => 60]);
     }

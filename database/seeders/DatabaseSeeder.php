@@ -54,7 +54,7 @@ class DatabaseSeeder extends Seeder
             ]);
         });
 
-        $today = CarbonImmutable::today();
+        $today = CarbonImmutable::today(config('shop.timezone'));
         $count = 0;
         for ($d = -14; $d <= 14; $d++) {
             $day = $today->addDays($d);

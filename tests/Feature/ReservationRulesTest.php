@@ -31,7 +31,7 @@ class ReservationRulesTest extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
-        $this->travelTo(CarbonImmutable::parse('2026-12-21 09:00'));
+        $this->travelTo(CarbonImmutable::parse('2026-12-21 09:00', 'Asia/Tokyo'));
         $this->service = app(ReservationService::class);
         $this->cut = Menu::factory()->create(['name' => 'カット', 'duration_minutes' => 60]);
         $this->customer = Customer::factory()->create();
@@ -39,7 +39,7 @@ class ReservationRulesTest extends TestCase
 
     private function at(string $datetime): CarbonImmutable
     {
-        return CarbonImmutable::parse($datetime);
+        return CarbonImmutable::parse($datetime, 'Asia/Tokyo');
     }
 
     private function bookAt(string $datetime, ?Menu $menu = null): Reservation

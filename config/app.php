@@ -65,7 +65,7 @@ return [
     |
     */
 
-    'timezone' => 'Asia/Tokyo',
+    'timezone' => 'UTC', // DB には UTC で入れる。店の時刻は config('shop.timezone')
 
     /*
     |--------------------------------------------------------------------------

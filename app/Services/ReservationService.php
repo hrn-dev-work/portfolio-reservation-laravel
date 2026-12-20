@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Services;
 
+use App\Casts\ShopDateTime;
 use App\Models\Customer;
 use App\Models\Menu;
 use App\Models\Reservation;
@@ -26,6 +27,7 @@ class ReservationService
     /** ルールに合わない理由を返す。問題なければ null */
     public function violation(Menu $menu, CarbonImmutable $start, ?int $ignoreReservationId = null): ?string
     {
+        $start = $this->toShopTime($start);
         $end = $start->addMinutes($menu->duration_minutes);
         [$open, $close] = $this->businessHours($start);
 
@@ -60,9 +62,16 @@ class ReservationService
      */
     public function book(Customer $customer, Menu $menu, CarbonImmutable $start, string $source = 'admin', ?string $note = null): Reservation
     {
+        $start = $this->toShopTime($start);
+
         return DB::transaction(function () use ($customer, $menu, $start, $source, $note) {
-            // 同じ日の予約行をロックしてから重なりを確認する（MySQLなどで有効）
-            Reservation::booked()->whereDate('starts_at', $start->toDateString())->lockForUpdate()->get();
+            // 同じ日（店の日付）の予約行をロックしてから重なりを確認する（MySQLなどで有効）
+            $dayStart = $start->startOfDay();
+            Reservation::booked()
+                ->where('starts_at', '>=', ShopDateTime::toUtc($dayStart)->format('Y-m-d H:i:s'))
+                ->where('starts_at', '<', ShopDateTime::toUtc($dayStart->addDay())->format('Y-m-d H:i:s'))
+                ->lockForUpdate()
+                ->get();
 
             if ($reason = $this->violation($menu, $start)) {
                 throw new ReservationRuleException($reason);
@@ -92,7 +101,7 @@ class ReservationService
      */
     public function availableSlots(Menu $menu, CarbonImmutable $date): array
     {
-        [$open, $close] = $this->businessHours($date);
+        [$open, $close] = $this->businessHours($this->toShopTime($date));
         $slots = [];
         for ($t = $open; $t->addMinutes($menu->duration_minutes)->lessThanOrEqualTo($close); $t = $t->addMinutes(config('shop.slot_minutes'))) {
             if ($this->violation($menu, $t) === null) {
@@ -101,6 +110,12 @@ class ReservationService
         }
 
         return $slots;
+    }
+
+    /** 営業時間や定休日は店の時刻で判定するので、受け取った日時を店のタイムゾーンにそろえる */
+    private function toShopTime(CarbonImmutable $dateTime): CarbonImmutable
+    {
+        return $dateTime->setTimezone(config('shop.timezone'));
     }
 
     /** @return CarbonImmutable[] [開店, 閉店] */

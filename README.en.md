@@ -99,6 +99,7 @@ erDiagram
 | The booking-complete URL does not show the booking ID | Nobody can view another person's booking |
 | A hidden menu is rejected even if submitted | Protects against tampered requests |
 | Email addresses are stored in lowercase | The same person is not added as a second customer |
+| Date-times are stored in UTC; only screens, emails and business-hour checks use Japan time (`timezone` in `config/shop.php`) | Booking times do not shift if the server or database time zone changes |
 
 ## Tests
 
@@ -113,8 +114,9 @@ php artisan test
 | `tests/Feature/ReservationRulesTest.php` | Booking rules (13 tests) |
 | `tests/Feature/AdminTest.php` | Login, customer search, add and edit, menus, booking registration and the double-booking error, calendar and cancellation (17 tests) |
 | `tests/Feature/BookingTest.php` | Free times on the booking page, booking and confirmation email, same-customer matching, rejecting taken times and hidden menus (7 tests) |
+| `tests/Feature/TimezoneTest.php` | Values go into the database in UTC and appear in Japan time; "today" on the booking page is the Japan date even when UTC is still on the previous day (4 tests) |
 
-The tests fix "now" at 2026-12-21 (Monday) 9:00, so they do not depend on the current date.
+The tests fix "now" at 2026-12-21 (Monday) 9:00 Japan time, so they do not depend on the current date.
 
 ## Getting started
 

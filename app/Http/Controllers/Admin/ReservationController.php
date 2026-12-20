@@ -22,7 +22,7 @@ class ReservationController extends Controller
             'customers' => Customer::orderBy('kana')->orderBy('id')->get(),
             'menus' => Menu::active()->orderBy('id')->get(),
             'selectedCustomer' => $request->query('customer'),
-            'date' => $request->query('date', CarbonImmutable::today()->toDateString()),
+            'date' => $request->query('date', CarbonImmutable::today(config('shop.timezone'))->toDateString()),
         ]);
     }
 
@@ -40,7 +40,7 @@ class ReservationController extends Controller
             $reservation = $service->book(
                 Customer::findOrFail($data['customer_id']),
                 Menu::findOrFail($data['menu_id']),
-                CarbonImmutable::parse($data['date'].' '.$data['time']),
+                CarbonImmutable::parse($data['date'].' '.$data['time'], config('shop.timezone')),
                 'admin',
                 $data['note'] ?? null,
             );

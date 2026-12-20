@@ -7,7 +7,7 @@
 | DB | SQLite locally; MySQL works for real row locks |
 | Auth | Laravel session auth for staff (`users`), rate-limited login |
 | Mail | `MAIL_MAILER=log` locally |
-| Config | `config/shop.php` (hours, closed weekdays, slot size, days ahead); `APP_TIMEZONE=Asia/Tokyo` |
+| Config | `config/shop.php` (hours, closed weekdays, slot size, days ahead); app timezone `UTC` (stored values); shop time zone `Asia/Tokyo` in `config/shop.php`, applied by `App\Casts\ShopDateTime` |
 | Tests | PHPUnit (`php artisan test`), Feature tests only |
 | CI | GitHub Actions: `tests.yml`, `secret-audit.yml` |
 

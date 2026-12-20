@@ -23,9 +23,9 @@ class BookingController extends Controller
         $menus = Menu::active()->orderBy('id')->get();
         $menu = $menus->firstWhere('id', (int) $request->query('menu')) ?? $menus->first();
 
-        $today = CarbonImmutable::today();
+        $today = CarbonImmutable::today(config('shop.timezone'));
         $dates = collect(range(0, config('shop.booking_days_ahead') - 1))->map(fn ($i) => $today->addDays($i));
-        $date = $request->filled('date') ? CarbonImmutable::parse($request->query('date'))->startOfDay() : $today;
+        $date = $request->filled('date') ? CarbonImmutable::parse($request->query('date'), config('shop.timezone'))->startOfDay() : $today;
         if ($date->lessThan($today) || $date->greaterThan($dates->last())) {
             $date = $today;
         }
@@ -52,9 +52,9 @@ class BookingController extends Controller
         ], [], ['name' => 'お名前', 'email' => 'メールアドレス', 'phone' => '電話番号', 'time' => '時間']);
 
         $menu = Menu::active()->findOrFail($data['menu_id']);
-        $start = CarbonImmutable::parse($data['date'].' '.$data['time']);
+        $start = CarbonImmutable::parse($data['date'].' '.$data['time'], config('shop.timezone'));
 
-        if ($start->greaterThan(CarbonImmutable::today()->addDays(config('shop.booking_days_ahead')))) {
+        if ($start->greaterThan(CarbonImmutable::today(config('shop.timezone'))->addDays(config('shop.booking_days_ahead')))) {
             return back()->withInput()->withErrors(['time' => 'その日はまだ予約を受け付けていません。']);
         }
 
